@@ -1,23 +1,33 @@
-// ================= SECTION SCROLL ANIMATION =================
+
+// ================= SCROLL REVEAL ANIMATION =================
 
 const sections = document.querySelectorAll(".section");
 
-function revealSections() {
-    sections.forEach((section) => {
-        const sectionTop = section.getBoundingClientRect().top;
+const observer = new IntersectionObserver(
+    (entries) => {
 
-        if (sectionTop < window.innerHeight - 150) {
-            section.classList.add("show");
-        }
-    });
-}
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                // Stop observing after the section becomes visible
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.1
+    }
+);
 
 
-// ================= PAGE LOAD =================
+// Observe all portfolio sections
 
-window.addEventListener("load", revealSections);
-
-
-// ================= SCROLL =================
-
-window.addEventListener("scroll", revealSections);
+sections.forEach((section) => {
+    observer.observe(section);
+});
